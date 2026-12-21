@@ -211,11 +211,10 @@ TLS 1.2: 2
 Вивід кроків 3.1 і 3.2:
 
 ```text
-curl -sS --cacert /lab/tls/acme-root.crt https://www.s30.lab/
 збережено /lab/tls/acme-root.crt
-subject=CN = Pebble Root CA 323d9a
-notBefore=Dec 21 08:19:49 2026 GMT
-notAfter=Dec 21 08:19:49 2056 GMT
+subject=CN = Pebble Root CA 012811
+notBefore=Dec 21 08:58:48 2026 GMT
+notAfter=Dec 21 08:58:48 2056 GMT
 curl: (60) SSL certificate problem: self-signed certificate
 More details here: https://curl.se/docs/sslcerts.html
 
@@ -227,104 +226,163 @@ how to fix it, please visit the web page mentioned above.
 Вивід кроку 3.3 (останні рядки `lego` і рядки журналу nginx):
 
 ```text
-2026/12/21 08:47:01 No key found for account admin@s30.lab. Generating a P256 key.
-2026/12/21 08:47:01 Saved key to /lab/work/lego/accounts/ca.lab_14000/admin@s30.lab/keys/admin@s30.lab.key
-2026/12/21 08:47:01 [INFO] acme: Registering account for admin@s30.lab
-!!!! HEADS UP !!!!
+Примітка: першу спробу lego після перезапуску стенда (08:59:25) було відхилено з помилкою
+accountDoesNotExist, бо у /lab/work/lego залишився акаунт зі старого Pebble. Каталог видалено
+(rm -rf /lab/work/lego), lego виконано двічі (09:00:39 і 09:00:53), використано сертифікат
+з другого запуску (09:01:01).
 
-Your account credentials have been saved in your Let's Encrypt
-configuration directory at "/lab/work/lego/accounts".
-
-You should make a secure backup of this folder now. This
-configuration directory will also contain certificates and
-private keys obtained from Let's Encrypt so making regular
-backups of this folder is ideal.
-2026/12/21 08:47:01 [INFO] [www.s30.lab, app.s30.lab] acme: Obtaining SAN certificate
-2026/12/21 08:47:02 [INFO] [app.s30.lab] AuthURL: https://ca.lab:14000/authZ/foA14QJzOsW_eMZ9qEIlgmzEMMPLR1_bxT-ze_1Ix8E
-2026/12/21 08:47:02 [INFO] [www.s30.lab] AuthURL: https://ca.lab:14000/authZ/9WXDV5oUQjtLU8kgprZw2XzL12rXvYw49PEwTe5qiD8
-2026/12/21 08:47:02 [INFO] [www.s30.lab] acme: Could not find solver for: tls-alpn-01
-2026/12/21 08:47:02 [INFO] [www.s30.lab] acme: use http-01 solver
-2026/12/21 08:47:02 [INFO] [app.s30.lab] acme: Could not find solver for: tls-alpn-01
-2026/12/21 08:47:02 [INFO] [app.s30.lab] acme: use http-01 solver
-2026/12/21 08:47:02 [INFO] [www.s30.lab] acme: Trying to solve HTTP-01
-2026/12/21 08:47:09 [INFO] [www.s30.lab] The server validated our request
-2026/12/21 08:47:09 [INFO] [app.s30.lab] acme: Trying to solve HTTP-01
-2026/12/21 08:47:14 [INFO] [app.s30.lab] The server validated our request
-2026/12/21 08:47:14 [INFO] [www.s30.lab, app.s30.lab] acme: Validations succeeded; requesting certificates
-2026/12/21 08:47:14 [INFO] Wait for certificate [timeout: 30s, interval: 500ms]
-2026/12/21 08:47:14 [INFO] [www.s30.lab] Server responded with a certificate.
-10.53.0.10 - - [21/Dec/2026:08:47:02 +0000] "GET /.well-known/acme-challenge/K_9sHOmJycJboPW27_i2wA69k3-sVd82jJls3KO1Xn0 HTTP/1.1" 200 87 "-" "LetsEncrypt-Pebble-VA (linux; amd64)"
-10.53.0.10 - - [21/Dec/2026:08:47:02 +0000] "GET /.well-known/acme-challenge/K_9sHOmJycJboPW27_i2wA69k3-sVd82jJls3KO1Xn0 HTTP/1.1" 200 87 "-" "LetsEncrypt-Pebble-VA (linux; amd64)"
-10.53.0.10 - - [21/Dec/2026:08:47:02 +0000] "GET /.well-known/acme-challenge/K_9sHOmJycJboPW27_i2wA69k3-sVd82jJls3KO1Xn0 HTTP/1.1" 200 87 "-" "LetsEncrypt-Pebble-VA (linux; amd64)"
-10.53.0.10 - - [21/Dec/2026:08:47:09 +0000] "GET /.well-known/acme-challenge/9bkkv-8lwP8f-xiE0oIGxEYP4WH324N46yaUZ25w0AA HTTP/1.1" 200 87 "-" "LetsEncrypt-Pebble-VA (linux; amd64)"
-10.53.0.10 - - [21/Dec/2026:08:47:09 +0000] "GET /.well-known/acme-challenge/9bkkv-8lwP8f-xiE0oIGxEYP4WH324N46yaUZ25w0AA HTTP/1.1" 200 87 "-" "LetsEncrypt-Pebble-VA (linux; amd64)"
-10.53.0.10 - - [21/Dec/2026:08:47:09 +0000] "GET /.well-known/acme-challenge/9bkkv-8lwP8f-xiE0oIGxEYP4WH324N46yaUZ25w0AA HTTP/1.1" 200 87 "-" "LetsEncrypt-Pebble-VA (linux; amd64)"
+2026/12/21 09:01:01 [INFO] [www.s30.lab, app.s30.lab] acme: Validations succeeded; requesting certificates
+2026/12/21 09:01:01 [INFO] Wait for certificate [timeout: 30s, interval: 500ms]
+2026/12/21 09:01:01 [INFO] [www.s30.lab] Server responded with a certificate.
+10.53.0.10 - - [21/Dec/2026:09:00:39 +0000] "GET /.well-known/acme-challenge/io5_17wbon_OQOd8vW0RbBnClcTI16RqUkDAqUiGHRY HTTP/1.1" 200 87 "-" "LetsEncrypt-Pebble-VA (linux; amd64)"
+10.53.0.10 - - [21/Dec/2026:09:00:39 +0000] "GET /.well-known/acme-challenge/io5_17wbon_OQOd8vW0RbBnClcTI16RqUkDAqUiGHRY HTTP/1.1" 200 87 "-" "LetsEncrypt-Pebble-VA (linux; amd64)"
+10.53.0.10 - - [21/Dec/2026:09:00:39 +0000] "GET /.well-known/acme-challenge/io5_17wbon_OQOd8vW0RbBnClcTI16RqUkDAqUiGHRY HTTP/1.1" 200 87 "-" "LetsEncrypt-Pebble-VA (linux; amd64)"
+10.53.0.10 - - [21/Dec/2026:09:00:43 +0000] "GET /.well-known/acme-challenge/z-QVpSJnWicL18o5O3ZhBOQgiyFrSu8VACYj4rTy-NU HTTP/1.1" 200 87 "-" "LetsEncrypt-Pebble-VA (linux; amd64)"
+10.53.0.10 - - [21/Dec/2026:09:00:43 +0000] "GET /.well-known/acme-challenge/z-QVpSJnWicL18o5O3ZhBOQgiyFrSu8VACYj4rTy-NU HTTP/1.1" 200 87 "-" "LetsEncrypt-Pebble-VA (linux; amd64)"
+10.53.0.10 - - [21/Dec/2026:09:00:43 +0000] "GET /.well-known/acme-challenge/z-QVpSJnWicL18o5O3ZhBOQgiyFrSu8VACYj4rTy-NU HTTP/1.1" 200 87 "-" "LetsEncrypt-Pebble-VA (linux; amd64)"
+10.53.0.10 - - [21/Dec/2026:09:00:53 +0000] "GET /.well-known/acme-challenge/Ne67d1X0SpCfH_SdiqyZS07ta3MiWoPODsHwp_qT9ic HTTP/1.1" 200 87 "-" "LetsEncrypt-Pebble-VA (linux; amd64)"
+10.53.0.10 - - [21/Dec/2026:09:00:53 +0000] "GET /.well-known/acme-challenge/Ne67d1X0SpCfH_SdiqyZS07ta3MiWoPODsHwp_qT9ic HTTP/1.1" 200 87 "-" "LetsEncrypt-Pebble-VA (linux; amd64)"
+10.53.0.10 - - [21/Dec/2026:09:00:53 +0000] "GET /.well-known/acme-challenge/Ne67d1X0SpCfH_SdiqyZS07ta3MiWoPODsHwp_qT9ic HTTP/1.1" 200 87 "-" "LetsEncrypt-Pebble-VA (linux; amd64)"
+10.53.0.10 - - [21/Dec/2026:09:00:58 +0000] "GET /.well-known/acme-challenge/35NP1uNOVauua0gtTI6XxRZ8-YuQ0Y8v0Fsu6AGV6gI HTTP/1.1" 200 87 "-" "LetsEncrypt-Pebble-VA (linux; amd64)"
+10.53.0.10 - - [21/Dec/2026:09:00:58 +0000] "GET /.well-known/acme-challenge/35NP1uNOVauua0gtTI6XxRZ8-YuQ0Y8v0Fsu6AGV6gI HTTP/1.1" 200 87 "-" "LetsEncrypt-Pebble-VA (linux; amd64)"
+10.53.0.10 - - [21/Dec/2026:09:00:58 +0000] "GET /.well-known/acme-challenge/35NP1uNOVauua0gtTI6XxRZ8-YuQ0Y8v0Fsu6AGV6gI HTTP/1.1" 200 87 "-" "LetsEncrypt-Pebble-VA (linux; amd64)"
 ```
 
 Вивід кроку 3.4:
 
 ```text
 subject=CN = www.s30.lab
-issuer=CN = Pebble Intermediate CA 5a96ec
-notBefore=Dec 21 08:47:14 2026 GMT
-notAfter=Dec 21 08:47:13 2031 GMT
-serial=16973AD835682445
+issuer=CN = Pebble Intermediate CA 46ca45
+notBefore=Dec 21 09:01:01 2026 GMT
+notAfter=Dec 21 09:01:00 2031 GMT
+serial=0B730CB920A6DE38
 X509v3 Subject Alternative Name: 
     DNS:www.s30.lab, DNS:app.s30.lab
-subject=CN = Pebble Intermediate CA 5a96ec
-issuer=CN = Pebble Root CA 323d9a
+subject=CN = Pebble Intermediate CA 46ca45
+issuer=CN = Pebble Root CA 012811
 ```
 
 Вивід кроку 3.5:
 
 ```text
+curl: (60) SSL certificate problem: unable to get local issuer certificate
+More details here: https://curl.se/docs/sslcerts.html
 
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the web page mentioned above.
+Certificate chain
+ 0 s:CN = www.s30.lab
+   i:CN = Pebble Intermediate CA 46ca45
+   a:PKEY: id-ecPublicKey, 256 (bit); sigalg: RSA-SHA256
+   v:NotBefore: Dec 21 09:01:01 2026 GMT; NotAfter: Dec 21 09:01:00 2031 GMT
+---
+Verify return code: 21 (unable to verify the first certificate)
 ```
 
 Вивід кроку 3.6:
 
 ```text
-
+nginx: the configuration file /lab/nginx.conf syntax is ok
+nginx: configuration file /lab/nginx.conf test is successful
+2026/12/21 09:04:01 [notice] 86#86: signal process started
+server: s30 (https)
+Host: www.s30.lab
+SNI: www.s30.lab
+protocol: TLSv1.3
+Certificate chain
+ 0 s:CN = www.s30.lab
+   i:CN = Pebble Intermediate CA 46ca45
+   a:PKEY: id-ecPublicKey, 256 (bit); sigalg: RSA-SHA256
+   v:NotBefore: Dec 21 09:01:01 2026 GMT; NotAfter: Dec 21 09:01:00 2031 GMT
+ 1 s:CN = Pebble Intermediate CA 46ca45
+   i:CN = Pebble Root CA 012811
+   a:PKEY: rsaEncryption, 2048 (bit); sigalg: RSA-SHA256
+   v:NotBefore: Dec 21 08:58:48 2026 GMT; NotAfter: Dec 21 08:58:48 2056 GMT
+---
+Verify return code: 0 (ok)
+server: s30 (https)
+Host: app.s30.lab
+SNI: app.s30.lab
+protocol: TLSv1.3
 ```
 
 | Параметр | Значення |
 |---|---|
-| Видавець сертифіката сервера | |
-| Видавець сертифіката видавця | |
-| Імена в SAN | |
-| Строк дії (від – до) | |
-| Тип ключа сервера і алгоритм підпису | |
-| Кількість сертифікатів, які надсилає сервер, у кроці 3.5 і в кроці 3.6 | |
+| Видавець сертифіката сервера |CN = Pebble Intermediate CA 46ca45|
+| Видавець сертифіката видавця |CN = Pebble Root CA 012811|
+| Імена в SAN |DNS:www.s30.lab, DNS:app.s30.lab|
+| Строк дії (від – до) |Dec 21 09:01:01 2026 GMT – Dec 21 09:01:00 2031 GMT|
+| Тип ключа сервера і алгоритм підпису |ключ EC (id-ecPublicKey, 256 біт), підпис RSA-SHA256|
+| Кількість сертифікатів, які надсилає сервер, у кроці 3.5 і в кроці 3.6 |1 і 2|
 
 1. Хто і як перевірив, що ви контролюєте обидва імена? Вкажіть рядки виводу, які це підтверджують.
 
-2. Чому в кроці 3.5 перевірка не пройшла, хоча корінь центру сертифікації вказано в `--cacert`, а сертифікат виданий правильно?
+2. Чому в кроці 3.5 перевірка не пройшла, хоча корінь центру сертифікації вказано в `--cacert`, а сертифікат виданий правильно? - У кроці 3.5 сервер надсилає лише сертифікат сервера. Його видавець це проміжний центр 46ca45, а в --cacert лежить тільки корінь 012811. Клієнт не має проміжного сертифіката, тому не може побудувати шлях від сертифіката сервера до кореня.
 
-3. У виводі ланцюжка для сертифіката сервера вказано `id-ecPublicKey` і `RSA-SHA256`. Що означає кожне з цих значень і чому вони не суперечать одне одному?
+3. У виводі ланцюжка для сертифіката сервера вказано `id-ecPublicKey` і `RSA-SHA256`. Що означає кожне з цих значень і чому вони не суперечать одне одному? - 
+id-ecPublicKey, 256 bit - описує відкритий ключ самого сертифіката сервера
+sigalg: RSA-SHA256 - описує, чим сертифікат підписано
 
-4. Що станеться з перевіркою вашого сервера після перезапуску стенда і чому? Що в реальній інфраструктурі відповідає цій ситуації?
+4. Що станеться з перевіркою вашого сервера після перезапуску стенда і чому? Що в реальній інфраструктурі відповідає цій ситуації? - Після перезапуску стенда Pebble створює новий корінь і новий проміжний ключ
 
 ## Завдання 4. Діагностика несправностей
 
 Вивід кроку 4.1:
 
 ```text
-
+=== f1.s30.lab
+curl: (60) SSL certificate problem: certificate has expired
+Certificate chain
+ 0 s:CN = f1.s30.lab
+   i:O = OPISM Lab, CN = OPISM Stand Intermediate CA
+   v:NotBefore: Jun  4 08:19:47 2026 GMT; NotAfter: Dec  1 08:19:47 2026 GMT
+ 1 s:O = OPISM Lab, CN = OPISM Stand Intermediate CA
+   i:O = OPISM Lab, CN = OPISM Stand Root CA
+   v:NotBefore: Dec 21 08:19:47 2026 GMT; NotAfter: Dec 20 08:19:47 2031 GMT
+---
+Verify return code: 10 (certificate has expired)
+=== f2.s30.lab
+curl: (60) SSL certificate problem: unable to get local issuer certificate
+Certificate chain
+ 0 s:CN = f2.s30.lab
+   i:O = OPISM Lab, CN = OPISM Stand Intermediate CA
+   v:NotBefore: Dec 21 08:19:47 2026 GMT; NotAfter: Mar 21 08:19:47 2027 GMT
+---
+Verify return code: 21 (unable to verify the first certificate)
+=== f3.s30.lab
+curl: (60) SSL certificate problem: self-signed certificate
+Certificate chain
+ 0 s:CN = f3.s30.lab
+   i:CN = f3.s30.lab
+   v:NotBefore: Dec 21 08:19:47 2026 GMT; NotAfter: Mar 21 08:19:47 2027 GMT
+---
+Verify return code: 18 (self-signed certificate)
+=== f4.s30.lab
+server: web, f4
+Certificate chain
+ 0 s:CN = f4.s30.lab
+   i:O = OPISM Lab, CN = OPISM Stand Intermediate CA
+   v:NotBefore: Dec 21 08:19:47 2026 GMT; NotAfter: Mar 21 08:19:47 2027 GMT
+ 1 s:O = OPISM Lab, CN = OPISM Stand Intermediate CA
+   i:O = OPISM Lab, CN = OPISM Stand Root CA
+   v:NotBefore: Dec 21 08:19:47 2026 GMT; NotAfter: Dec 20 08:19:47 2031 GMT
+---
 ```
 
 | Сервер | Помилка `curl` | `Verify return code` | Яка перевірка не пройшла | Рядок виводу, що це доводить | Що має змінити власник сервера |
 |---|---|---|---|---|---|
-| f1 | | | | | |
-| f2 | | | | | |
-| f3 | | | | | |
-| f4 | | | | | |
-| f5 | | | | | |
+| f1 |certificate has expired|10 (certificate has expired)|строк дії сертифіката|NotAfter: Dec  1 08:19:47 2026 GMT|випустити й встановити новий сертифікат|
+| f2 |unable to get local issuer certificate|21 (unable to verify the first certificate)|сервер не надсилає проміжний сертифікат|у Certificate chain лише запис 0, запису 1 немає|додати сертифікат OPISM Stand Intermediate CA у файл сертифіката сервера|
+| f3 |self-signed certificate|18 (self-signed certificate)|Сертифікат самопідписаний|s:CN = f3.s30.lab і i:CN = f3.s30.lab однакові|отримати сертифікат від довіреного центру сертифікації|
+| f4 |немає|0|Все нормально|Verify return code: 0 (ok), у ланцюжку два сертифікати|нічого|
+| f5 |no alternative certificate subject name matches target host name 'f5.s30.lab'|0|відповідність імені|s:CN = staging.s30.lab а звертаємося до f5.s30.lab|випустити сертифікат з іменем f5.s30.lab у SAN|
 
-1. Для сервера з помилкою `unable to get local issuer certificate` визначте, яка це несправність: сервер не надсилає проміжний сертифікат чи сертифікат виданий центром, якому клієнт не довіряє. Чим ці дві несправності відрізняються у виводі `openssl s_client`?
+1. Для сервера з помилкою `unable to get local issuer certificate` визначте, яка це несправність: сервер не надсилає проміжний сертифікат чи сертифікат виданий центром, якому клієнт не довіряє. Чим ці дві несправності відрізняються у виводі `openssl s_client`? - Це f2: сервер не надсилає проміжний сертифікат
 
-2. Якщо серед ваших серверів є сервер з невідповідним ім'ям, чому `openssl s_client` повертає для нього `Verify return code: 0 (ok)`, а `curl` повідомляє про помилку? Якщо такого сервера немає, дайте відповідь для загального випадку.
+2. Якщо серед ваших серверів є сервер з невідповідним ім'ям, чому `openssl s_client` повертає для нього `Verify return code: 0 (ok)`, а `curl` повідомляє про помилку? Якщо такого сервера немає, дайте відповідь для загального випадку. - Це f5. openssl s_client без -verify_hostname перевіряє лише ланцюжок і строки, а ім'я сервера з сертифікатом не звіряє, тому повертає 0.curl звіряє ім'я з SAN. сертифікат виданий на staging.s30.lab, а звернення до f5.s30.lab.
 
-3. Які з п'яти серверів відповіли б на запит `curl -k`? Що при цьому втрачається порівняно з `--cacert`?
+3. Які з п'яти серверів відповіли б на запит `curl -k`? Що при цьому втрачається порівняно з `--cacert`? - Усі п'ять, бо -k вимикає перевірку сертифіката. Втрачається автентифікація сервера
 
 ## Завдання 5. Ціна нового з'єднання
 
@@ -332,9 +390,9 @@ issuer=CN = Pebble Root CA 323d9a
 
 | Етап | TLS 1.3, нове з'єднання | TLS 1.2, нове з'єднання | Повторне використання з'єднання |
 |---|---|---|---|
-| `time_connect` | | | |
-| `time_appconnect` | | | |
-| `time_starttransfer` | | | |
+| `time_connect` |1|1|0|
+| `time_appconnect` |2|3|0|
+| `time_starttransfer` |3|4|1|
 
 Вивід кроків 5.2 і 5.3:
 
